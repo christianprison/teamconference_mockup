@@ -17,7 +17,8 @@ die Vorbereitung und die Ergebnisdokumentation einer Teamkonferenz vollständig
 im Arztarbeitsplatz abbilden: Die seit der letzten Teamkonferenz entstandenen
 Journaleinträge der beteiligten Berufsgruppen werden je Patient gebündelt
 angezeigt, und die in der Konferenz getroffenen Entscheidungen werden unmittelbar
-daneben erfasst und in das Patientenjournal zurückgeschrieben.
+daneben erfasst. Die Entscheidungen werden unmittelbar als Journaleinträge im
+Patientenjournal geführt.
 
 ## 2. Einordnung in den Arbeitsplatz
 
@@ -110,16 +111,16 @@ Innerhalb eines geöffneten Patientenabschnitts steht eine Tabelle mit drei Spal
 | F-02 | Der Betrachtungszeitraum beginnt mit der letzten Teamkonferenz. Existiert keine vorherige Teamkonferenz – etwa unmittelbar nach Freischaltung des Moduls –, werden die Einträge der letzten 10 Tage herangezogen. | MUSS |
 | F-03 | Journaleinträge werden chronologisch aufsteigend dargestellt und sind im Formular nicht änderbar. | MUSS |
 | F-04 | Die Entscheidung wird je Patient **und** Thema erfasst (ein Eingabefeld pro Zeile). | MUSS |
-| F-05 | Mit dem Formularabschluss wird je erfasster Entscheidung ein Journaleintrag im Patientenjournal erzeugt, unter dem eigenen Thema „Teamkonferenz“ und mit der Signatur des angemeldeten Benutzers. | MUSS |
-| F-06 | Entscheidungen sind bis zum Formularabschluss änderbar, danach nicht mehr. Eine Änderungshistorie ist nicht erforderlich. | MUSS |
+| F-05 | Jede erfasste Entscheidung wird als Journaleintrag im Patientenjournal geführt, unter dem eigenen Thema „Teamkonferenz“ und mit der Signatur des angemeldeten Benutzers. Der Eintrag entsteht bereits beim Speichern des Formulars, zunächst ohne Abschluss. | MUSS |
+| F-06 | Solange die zugehörigen Journaleinträge nicht abgeschlossen sind, sind die Entscheidungen änderbar; eine Änderung ändert den jeweiligen Journaleintrag. Mit dem Formularabschluss entfällt die Änderbarkeit. Eine Änderungshistorie ist nicht erforderlich. | MUSS |
 
 ## 4. Aktionen
 
 | Nr. | Anforderung | Priorität |
 |---|---|---|
-| G-01 | „Speichern“ sichert den Bearbeitungsstand, ohne die Konferenz abzuschließen. | MUSS |
+| G-01 | „Speichern“ sichert den Bearbeitungsstand, ohne die Konferenz abzuschließen. Die erfassten Entscheidungen werden dabei als noch nicht abgeschlossene Journaleinträge im Patientenjournal gespeichert (siehe F-05); ein gesonderter Zwischenspeicher für Entscheidungen entfällt damit. | MUSS |
 | G-02 | „Verwerfen“ verwirft die seit dem letzten Speichern erfassten Eingaben. | MUSS |
-| G-03 | „Formularabschluss setzen“ schließt die Teamkonferenz ab. Mit dem Abschluss werden die Journaleinträge nach F-05 erzeugt und die Entscheidungen gegen Änderung gesperrt. | MUSS |
+| G-03 | „Formularabschluss setzen“ schließt die Teamkonferenz ab. Der Abschluss kaskadiert in die zugehörigen Journaleinträge: Diese werden ebenfalls abgeschlossen und sind danach nicht mehr änderbar. | MUSS |
 
 „Stornieren“ sowie das Zurücknehmen des Formularabschlusses entsprechen dem
 Standardverhalten von iMedOne-Formularen und werden über die Formularrechte
@@ -136,7 +137,7 @@ technischen Spezifikation.
 |---|---|---|
 | H-01 | Die Teamkonferenz wird als eigenes Datenobjekt geführt, mit Datum, Beginn, Ort, Bezug zur Station, Status (in Bearbeitung / abgeschlossen) und den allgemeinen Einträgen nach D-01. | MUSS |
 | H-02 | Die Teilnehmenden werden als Text am Datenobjekt der Teamkonferenz gespeichert. | MUSS |
-| H-03 | Je Patient und Thema wird die erfasste Entscheidung gespeichert, mit Referenz auf den daraus erzeugten Journaleintrag. | MUSS |
+| H-03 | Der Entscheidungstext wird nicht zusätzlich an der Teamkonferenz gehalten. Das Datenobjekt referenziert je Patient und Thema den Journaleintrag, der die Entscheidung trägt. | MUSS |
 | H-04 | Die Journaleinträge, die der Teamkonferenz zugrunde liegen, werden referenziert, damit nachvollziehbar bleibt, auf welcher Grundlage entschieden wurde. | SOLL |
 | H-05 | Je Station wird der Zeitpunkt der letzten abgeschlossenen Teamkonferenz geführt, da er den Betrachtungszeitraum nach F-02 und die Tagesordnung nach E-01 bestimmt. | MUSS |
 
@@ -146,16 +147,22 @@ technischen Spezifikation.
 |---|---|---|
 | I-01 | Die Darstellung folgt den Konventionen von iMedOne (Feldraster, Beschriftungen, Pfeilrichtung, Anordnung der Schaltflächen). | MUSS |
 
-## 7. Abgrenzung
+## 7. Ausgabe
+
+| Nr. | Anforderung | Priorität |
+|---|---|---|
+| J-01 | Die Ausgabe der Teamentscheidungen erfolgt über den bestehenden Journalbericht; eine eigene Ausgabefunktion im Formular ist dafür nicht erforderlich, da die Entscheidungen als Journaleinträge geführt werden. | Festlegung |
+| J-02 | Ein Druck bzw. Export der Teamkonferenz als Ganzes – mit Teilnehmenden, allgemeinen Einträgen und allen Patientenabschnitten – bleibt einer späteren Ausbaustufe vorbehalten. | KANN |
+
+## 8. Abgrenzung
 
 Nicht Gegenstand dieses Formulars:
 
 - Terminplanung und Einladung zur Teamkonferenz
 - Änderung von vor der Teamkonferenz erfassten Journaleinträgen (nur lesende Anzeige)
-- Druck- und Exportfunktionen
 - Rollen- und Rechtekonzept (über die Formularrechte in iMedOne gesteuert)
 
-## 8. Zum Prototyp
+## 9. Zum Prototyp
 
 Der Prototyp ist bewusst im Stil einer Bleistiftzeichnung gehalten. Er zeigt
 Struktur, Feldlogik und Bedienung; Farben, Abstände und Schriften sind **nicht**
