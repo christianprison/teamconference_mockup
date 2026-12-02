@@ -56,16 +56,21 @@ Das Formular ist von oben nach unten in vier Bereiche gegliedert:
 
 | Nr. | Anforderung | Priorität |
 |---|---|---|
-| C-01 | Die Teilnehmenden der Konferenz werden mit Namen aufgelistet. | MUSS |
-| C-02 | Die Liste wird beim Anlegen der Konferenz vorbelegt aus den Erfassern der Journaleinträge, die für diese Teamkonferenz herangezogen werden (siehe 3.5). | MUSS |
-| C-03 | Je Teilnehmer wird das Kürzel angezeigt, mit dem die Person Journaleinträge zeichnet. | SOLL |
-| C-04 | Zusätzlich zum Namen werden Titel und Rolle bzw. Berufsgruppe angezeigt (z. B. Oberärztin Neurologie, Pflegefachkraft, Physiotherapeut). | KANN |
-| C-05 | Die Anwesenheit wird **nicht** je Person angekreuzt; Abwesenheiten werden im Freitextfeld nach 3.3 festgehalten. | Festlegung |
+| C-01 | Die Teilnehmenden werden in einem mehrzeiligen Freitextfeld erfasst. | MUSS |
+| C-02 | Das Feld wird beim Anlegen der Konferenz vorbelegt mit den Namen der Erfasser jener Journaleinträge, die für diese Teamkonferenz herangezogen werden (siehe 3.5). | MUSS |
+| C-03 | Die Vorbelegung ist während der Konferenz frei änderbar: Namen können ergänzt und entfernt werden, etwa bei Abwesenheit oder bei Hospitanten. | MUSS |
+| C-04 | Die Vorbelegung nennt je Person zusätzlich das Kürzel, mit dem sie Journaleinträge zeichnet. | SOLL |
+| C-05 | Die Vorbelegung nennt je Person zusätzlich Titel und Rolle bzw. Berufsgruppe (z. B. Oberärztin Neurologie, Pflegefachkraft, Physiotherapeut). | KANN |
+| C-06 | Eine gesonderte Anwesenheitskennzeichnung je Person entfällt; Abweichungen werden unmittelbar im Feld selbst oder im Freitextfeld nach 3.3 festgehalten. | Festlegung |
 
 **Annahme zur Vorbelegung:** Wer seit der letzten Teamkonferenz Journaleinträge
 zu einem Patienten der Tagesordnung erfasst hat, nimmt – sofern im Dienst –
-auch an der Teamkonferenz teil. Abweichungen werden über das Freitextfeld
-dokumentiert.
+auch an der Teamkonferenz teil.
+
+**Begründung der Freitextlösung:** Welche Berufsgruppen tatsächlich beteiligt
+waren, bleibt über die referenzierten Journaleinträge (siehe H-04) strukturiert
+nachvollziehbar. Eine zusätzlich strukturierte Teilnehmerliste mit Verweis auf
+Benutzerkonten wäre daher Pflegeaufwand ohne erkennbaren Zusatznutzen.
 
 ### 3.3 Allgemeine Einträge
 
@@ -79,7 +84,7 @@ dokumentiert.
 
 | Nr. | Anforderung | Priorität |
 |---|---|---|
-| E-01 | Auf der Tagesordnung stehen alle Fälle der Station, für die seit der letzten Teamkonferenz Journaleinträge erfasst wurden. | MUSS |
+| E-01 | Auf der Tagesordnung stehen alle Fälle der Station, für die seit der letzten Teamkonferenz Journaleinträge erfasst wurden. Die Station ergibt sich aus dem Arbeitsplatzkontext, nicht aus der Fallzuordnung. | MUSS |
 | E-02 | Die Abschnitte sind alphabetisch nach Nachname, Vorname sortiert. | MUSS |
 | E-03 | Je Patient existiert ein eigener Abschnitt, getrennt durch einen Separator mit Patientenname und Fall-Nr. | MUSS |
 | E-04 | Der Separator zeigt zusätzlich Geburtsdatum und Zimmer. | SOLL |
@@ -130,7 +135,7 @@ technischen Spezifikation.
 | Nr. | Anforderung | Priorität |
 |---|---|---|
 | H-01 | Die Teamkonferenz wird als eigenes Datenobjekt geführt, mit Datum, Beginn, Ort, Bezug zur Station, Status (in Bearbeitung / abgeschlossen) und den allgemeinen Einträgen nach D-01. | MUSS |
-| H-02 | Die Teilnehmenden werden am Datenobjekt der Teamkonferenz gespeichert. | MUSS |
+| H-02 | Die Teilnehmenden werden als Text am Datenobjekt der Teamkonferenz gespeichert. | MUSS |
 | H-03 | Je Patient und Thema wird die erfasste Entscheidung gespeichert, mit Referenz auf den daraus erzeugten Journaleintrag. | MUSS |
 | H-04 | Die Journaleinträge, die der Teamkonferenz zugrunde liegen, werden referenziert, damit nachvollziehbar bleibt, auf welcher Grundlage entschieden wurde. | SOLL |
 | H-05 | Je Station wird der Zeitpunkt der letzten abgeschlossenen Teamkonferenz geführt, da er den Betrachtungszeitraum nach F-02 und die Tagesordnung nach E-01 bestimmt. | MUSS |
@@ -168,10 +173,3 @@ farbigen Bedienelemente oben rechts: die Umschaltung zwischen Deutsch und
 Englisch sowie die Anzeige des Versionsstands.
 
 Alle im Prototyp sichtbaren Personen-, Fall- und Befunddaten sind frei erfunden.
-
-## 9. Verbleibende Klärungen
-
-| Nr. | Offener Punkt | Abschnitt |
-|---|---|---|
-| O-01 | Kann die vorbelegte Teilnehmerliste manuell ergänzt oder gekürzt werden (z. B. Hospitanten, nicht im Dienst befindliche Erfasser)? | 3.2 |
-| O-02 | Wie wird „die Station“ bei fachübergreifend geführten Fällen bestimmt – über den Arbeitsplatzkontext oder über die Fallzuordnung? | 3.4 |
