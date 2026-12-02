@@ -14,10 +14,10 @@
 
 Teamkonferenzen werden heute außerhalb des KIS dokumentiert. Das Formular soll
 die Vorbereitung und die Ergebnisdokumentation einer Teamkonferenz vollständig
-im Arztarbeitsplatz abbilden: Die in der zurückliegenden Woche entstandenen
+im Arztarbeitsplatz abbilden: Die seit der letzten Teamkonferenz entstandenen
 Journaleinträge der beteiligten Berufsgruppen werden je Patient gebündelt
 angezeigt, und die in der Konferenz getroffenen Entscheidungen werden unmittelbar
-daneben erfasst.
+daneben erfasst und in das Patientenjournal zurückgeschrieben.
 
 ## 2. Einordnung in den Arbeitsplatz
 
@@ -29,8 +29,8 @@ gleichrangig neben bestehenden Reitern wie „Einstufung“, „Journal“ oder
 |---|---|---|
 | A-01 | Der Kartenreiter trägt die Bezeichnung „Team Konferenz“. | MUSS |
 | A-02 | Das Formular besitzt keine Unter-Kartenreiter. | MUSS |
-| A-03 | Das Formular ist **unabhängig** vom in der Objektliste gewählten Fall. Ein Fallwechsel verändert den Inhalt des Formulars nicht, und eine Bedienhandlung im Formular verändert die Fallauswahl nicht. | MUSS |
-| A-04 | Objektliste, Kerninfo und Kartenreiterleiste bleiben beim Scrollen im Formular sichtbar. | SOLL |
+| A-03 | Der Inhalt des Formulars ist **unabhängig** vom in der Objektliste gewählten Fall. Ein Fallwechsel verändert weder die Tagesordnung noch die angezeigten Daten, und eine Bedienhandlung im Formular verändert die Fallauswahl nicht. | MUSS |
+| A-04 | Wechselt der Fokus in der Ergebnisliste des Infomanagers, scrollt das Formular automatisch zum Abschnitt dieses Patienten, sofern er auf der Tagesordnung steht. Der Inhalt des Formulars bleibt dabei unverändert (siehe A-03); es handelt sich allein um eine Navigationshilfe. | KANN |
 
 > **Hinweis zur Abgrenzung:** Objektliste und Kerninfo bleiben unverändert und
 > sind nicht Gegenstand dieser Anforderungen. Sie erscheinen im Prototyp nur,
@@ -56,13 +56,16 @@ Das Formular ist von oben nach unten in vier Bereiche gegliedert:
 
 | Nr. | Anforderung | Priorität |
 |---|---|---|
-| C-01 | Die Teilnehmenden der Konferenz werden mit Name und Rolle/Berufsgruppe aufgelistet (z. B. Oberärztin Neurologie, Pflegefachkraft, Physiotherapeut, Ergotherapeutin, Logopäde, Psychologin). | MUSS |
-| C-02 | Je Teilnehmer wird das Kürzel angezeigt, mit dem die Person Journaleinträge zeichnet. | SOLL |
-| C-03 | Die Anwesenheit wird **nicht** je Person angekreuzt; Abwesenheiten werden im Freitextfeld nach 3.3 festgehalten. | Entscheidung |
+| C-01 | Die Teilnehmenden der Konferenz werden mit Namen aufgelistet. | MUSS |
+| C-02 | Die Liste wird beim Anlegen der Konferenz vorbelegt aus den Erfassern der Journaleinträge, die für diese Teamkonferenz herangezogen werden (siehe 3.5). | MUSS |
+| C-03 | Je Teilnehmer wird das Kürzel angezeigt, mit dem die Person Journaleinträge zeichnet. | SOLL |
+| C-04 | Zusätzlich zum Namen werden Titel und Rolle bzw. Berufsgruppe angezeigt (z. B. Oberärztin Neurologie, Pflegefachkraft, Physiotherapeut). | KANN |
+| C-05 | Die Anwesenheit wird **nicht** je Person angekreuzt; Abwesenheiten werden im Freitextfeld nach 3.3 festgehalten. | Festlegung |
 
-**Offen:** Woher die Teilnehmerliste stammt – manuelle Pflege je Konferenz,
-Vorbelegung aus einer Teamzuordnung der Station oder Übernahme aus der
-Vorkonferenz.
+**Annahme zur Vorbelegung:** Wer seit der letzten Teamkonferenz Journaleinträge
+zu einem Patienten der Tagesordnung erfasst hat, nimmt – sofern im Dienst –
+auch an der Teamkonferenz teil. Abweichungen werden über das Freitextfeld
+dokumentiert.
 
 ### 3.3 Allgemeine Einträge
 
@@ -70,22 +73,21 @@ Vorkonferenz.
 |---|---|---|
 | D-01 | Ein mehrzeiliges Freitextfeld nimmt Einträge auf, die keinen einzelnen Patienten betreffen (Abwesenheiten, organisatorische Absprachen, Hinweise an das Team). | MUSS |
 | D-02 | Das Feld ist als „Allgemeine Einträge (nicht patientenbezogen)“ beschriftet und mit einem erläuternden Hinweis versehen. | SOLL |
+| D-03 | Der Inhalt des Feldes wird an der Teamkonferenz gespeichert und **nicht** in ein Patientenjournal geschrieben. | MUSS |
 
 ### 3.4 Patientenabschnitte
 
 | Nr. | Anforderung | Priorität |
 |---|---|---|
-| E-01 | Je Patient auf der Tagesordnung existiert ein eigener Abschnitt, getrennt durch einen Separator mit Patientenname und Fall-Nr. | MUSS |
-| E-02 | Der Separator zeigt zusätzlich Geburtsdatum und Zimmer. | SOLL |
-| E-03 | Der Separator zeigt an, wie viele Entscheidungen für diesen Patienten bereits erfasst sind (z. B. „2 von 4 Entscheidungen erfasst“). | KANN |
-| E-04 | Abschnitte lassen sich einzeln auf- und zuklappen. Das Bedienelement ist ein Pfeil **links** im Separator, entsprechend der Konvention in iMedOne. | MUSS |
-| E-05 | Mehrere Abschnitte dürfen gleichzeitig geöffnet sein. | MUSS |
-| E-06 | Ein Schieber „Kompakt“ klappt alle Abschnitte zu; beim Ausschalten werden alle Abschnitte wieder geöffnet. | MUSS |
-| E-07 | Der Schieber zeigt den Zustand „Kompakt“ auch dann an, wenn alle Abschnitte durch Einzelklicks zugeklappt wurden. | SOLL |
-
-**Offen:** Welche Patienten auf der Tagesordnung stehen – Übernahme aller Fälle
-der Station, manuelle Auswahl bei Anlage der Konferenz oder Übernahme aus der
-Vorkonferenz. Ebenso offen ist die Sortierreihenfolge (Prototyp: wie Objektliste).
+| E-01 | Auf der Tagesordnung stehen alle Fälle der Station, für die seit der letzten Teamkonferenz Journaleinträge erfasst wurden. | MUSS |
+| E-02 | Die Abschnitte sind alphabetisch nach Nachname, Vorname sortiert. | MUSS |
+| E-03 | Je Patient existiert ein eigener Abschnitt, getrennt durch einen Separator mit Patientenname und Fall-Nr. | MUSS |
+| E-04 | Der Separator zeigt zusätzlich Geburtsdatum und Zimmer. | SOLL |
+| E-05 | Der Separator zeigt an, wie viele Entscheidungen für diesen Patienten bereits erfasst sind (z. B. „2 von 4 Entscheidungen erfasst“). | KANN |
+| E-06 | Abschnitte lassen sich einzeln auf- und zuklappen. Das Bedienelement ist ein Pfeil **links** im Separator, entsprechend der Konvention in iMedOne. | MUSS |
+| E-07 | Mehrere Abschnitte dürfen gleichzeitig geöffnet sein. | MUSS |
+| E-08 | Ein Schieber „Kompakt“ klappt alle Abschnitte zu; beim Ausschalten werden alle Abschnitte wieder geöffnet. | MUSS |
+| E-09 | Der Schieber zeigt den Zustand „Kompakt“ auch dann an, wenn alle Abschnitte durch Einzelklicks zugeklappt wurden. | SOLL |
 
 ### 3.5 Themen und Entscheidungen
 
@@ -93,54 +95,62 @@ Innerhalb eines geöffneten Patientenabschnitts steht eine Tabelle mit drei Spal
 
 | Spalte | Inhalt |
 |---|---|
-| Thema | Berufsgruppe bzw. Journalthema: Logopädie, Ergotherapie, Physiotherapie, Psychologie |
-| Journaleinträge der letzten Woche | Alle Journaleinträge des Patienten zu diesem Thema aus dem Betrachtungszeitraum, je Eintrag mit Datum, Kürzel und Text |
-| Entscheidung | Leeres Eingabefeld zur Erfassung der in der Konferenz getroffenen Entscheidung |
+| Thema | Journalthema bzw. Berufsgruppe, z. B. Logopädie, Ergotherapie, Physiotherapie, Psychologie |
+| Journaleinträge seit der letzten Teamkonferenz | Alle Journaleinträge des Patienten zu diesem Thema aus dem Betrachtungszeitraum, je Eintrag mit Datum, Kürzel und Text |
+| Entscheidung | Eingabefeld zur Erfassung der in der Konferenz getroffenen Entscheidung |
 
 | Nr. | Anforderung | Priorität |
 |---|---|---|
-| F-01 | Je Thema wird genau eine Tabellenzeile angezeigt, auch wenn für das Thema keine Journaleinträge vorliegen. | MUSS |
-| F-02 | Liegen keine Einträge vor, erscheint der Hinweis „keine Einträge im Zeitraum“. | SOLL |
-| F-03 | Journaleinträge werden chronologisch aufsteigend dargestellt und sind lesend, nicht änderbar. | MUSS |
+| F-01 | Die Themenliste entsteht je Patient dynamisch aus den Themen, zu denen seit der letzten Teamkonferenz Journaleinträge erfasst wurden. Themen ohne Einträge werden nicht angezeigt. | MUSS |
+| F-02 | Der Betrachtungszeitraum beginnt mit der letzten Teamkonferenz. Existiert keine vorherige Teamkonferenz – etwa unmittelbar nach Freischaltung des Moduls –, werden die Einträge der letzten 10 Tage herangezogen. | MUSS |
+| F-03 | Journaleinträge werden chronologisch aufsteigend dargestellt und sind im Formular nicht änderbar. | MUSS |
 | F-04 | Die Entscheidung wird je Patient **und** Thema erfasst (ein Eingabefeld pro Zeile). | MUSS |
-| F-05 | Der Betrachtungszeitraum umfasst die zurückliegende Woche. | MUSS |
-
-**Offen:**
-
-- Ist die Themenliste fest (vier Themen) oder je Station/Fachabteilung konfigurierbar?
-- Wird der Betrachtungszeitraum fest auf sieben Tage gesetzt oder auf den Zeitraum seit der letzten Teamkonferenz des Patienten?
-- Sollen Entscheidungen als Journaleintrag in die Akte zurückgeschrieben werden, und wenn ja, unter welchem Thema und mit welcher Signatur?
-- Dürfen Entscheidungen nach Abschluss der Konferenz noch geändert werden, und ist dafür eine Historie zu führen?
+| F-05 | Mit dem Formularabschluss wird je erfasster Entscheidung ein Journaleintrag im Patientenjournal erzeugt, unter dem eigenen Thema „Teamkonferenz“ und mit der Signatur des angemeldeten Benutzers. | MUSS |
+| F-06 | Entscheidungen sind bis zum Formularabschluss änderbar, danach nicht mehr. Eine Änderungshistorie ist nicht erforderlich. | MUSS |
 
 ## 4. Aktionen
 
 | Nr. | Anforderung | Priorität |
 |---|---|---|
-| G-01 | „Konferenz speichern“ schließt die Erfassung ab und schreibt alle Eingaben fest. | MUSS |
-| G-02 | „Zwischenspeichern“ sichert den Bearbeitungsstand, ohne die Konferenz abzuschließen. | MUSS |
-| G-03 | „Abbrechen“ verwirft die Eingaben nach Rückfrage. | MUSS |
+| G-01 | „Speichern“ sichert den Bearbeitungsstand, ohne die Konferenz abzuschließen. | MUSS |
+| G-02 | „Verwerfen“ verwirft die seit dem letzten Speichern erfassten Eingaben. | MUSS |
+| G-03 | „Formularabschluss setzen“ schließt die Teamkonferenz ab. Mit dem Abschluss werden die Journaleinträge nach F-05 erzeugt und die Entscheidungen gegen Änderung gesperrt. | MUSS |
 
-**Offen:** Ob eine abgeschlossene Konferenz gesperrt wird und wer sie
-gegebenenfalls wieder öffnen darf.
+„Stornieren“ sowie das Zurücknehmen des Formularabschlusses entsprechen dem
+Standardverhalten von iMedOne-Formularen und werden über die Formularrechte
+gesteuert; sie werden hier nicht gesondert spezifiziert.
 
-## 5. Darstellung und Bedienung
+## 5. Datenhaltung
+
+Die fachlichen Anforderungen lassen sich nicht allein aus vorhandenen
+Journalstrukturen abbilden; die Teamkonferenz benötigt eigene Datenstrukturen.
+Die konkrete Ausgestaltung (Tabellen, Schlüssel, Indizes) ist Gegenstand der
+technischen Spezifikation.
 
 | Nr. | Anforderung | Priorität |
 |---|---|---|
-| H-01 | Der Formularbereich wächst und schrumpft mit seinem Inhalt; es entsteht kein eigener Rollbereich innerhalb des Formulars. | SOLL |
-| H-02 | Die Bedienung ist vollständig mit der Tastatur möglich (Reiterwechsel, Auf- und Zuklappen, Felder). | SOLL |
-| H-03 | Die Darstellung folgt den Konventionen von iMedOne (Feldraster, Beschriftungen, Pfeilrichtung, Schaltflächenanordnung). | MUSS |
+| H-01 | Die Teamkonferenz wird als eigenes Datenobjekt geführt, mit Datum, Beginn, Ort, Bezug zur Station, Status (in Bearbeitung / abgeschlossen) und den allgemeinen Einträgen nach D-01. | MUSS |
+| H-02 | Die Teilnehmenden werden am Datenobjekt der Teamkonferenz gespeichert. | MUSS |
+| H-03 | Je Patient und Thema wird die erfasste Entscheidung gespeichert, mit Referenz auf den daraus erzeugten Journaleintrag. | MUSS |
+| H-04 | Die Journaleinträge, die der Teamkonferenz zugrunde liegen, werden referenziert, damit nachvollziehbar bleibt, auf welcher Grundlage entschieden wurde. | SOLL |
+| H-05 | Je Station wird der Zeitpunkt der letzten abgeschlossenen Teamkonferenz geführt, da er den Betrachtungszeitraum nach F-02 und die Tagesordnung nach E-01 bestimmt. | MUSS |
 
-## 6. Abgrenzung
+## 6. Darstellung
+
+| Nr. | Anforderung | Priorität |
+|---|---|---|
+| I-01 | Die Darstellung folgt den Konventionen von iMedOne (Feldraster, Beschriftungen, Pfeilrichtung, Anordnung der Schaltflächen). | MUSS |
+
+## 7. Abgrenzung
 
 Nicht Gegenstand dieses Formulars:
 
 - Terminplanung und Einladung zur Teamkonferenz
-- Erfassung oder Änderung von Journaleinträgen (nur lesende Anzeige)
+- Änderung von vor der Teamkonferenz erfassten Journaleinträgen (nur lesende Anzeige)
 - Druck- und Exportfunktionen
-- Rollen- und Rechtekonzept (wird gesondert festgelegt)
+- Rollen- und Rechtekonzept (über die Formularrechte in iMedOne gesteuert)
 
-## 7. Zum Prototyp
+## 8. Zum Prototyp
 
 Der Prototyp ist bewusst im Stil einer Bleistiftzeichnung gehalten. Er zeigt
 Struktur, Feldlogik und Bedienung; Farben, Abstände und Schriften sind **nicht**
@@ -159,15 +169,9 @@ Englisch sowie die Anzeige des Versionsstands.
 
 Alle im Prototyp sichtbaren Personen-, Fall- und Befunddaten sind frei erfunden.
 
-## 8. Offene Punkte im Überblick
+## 9. Verbleibende Klärungen
 
 | Nr. | Offener Punkt | Abschnitt |
 |---|---|---|
-| O-01 | Herkunft und Pflege der Teilnehmerliste | 3.2 |
-| O-02 | Dokumentation der Anwesenheit nur im Freitext? | 3.2 |
-| O-03 | Zusammenstellung und Sortierung der Tagesordnung | 3.4 |
-| O-04 | Themenliste fest oder konfigurierbar | 3.5 |
-| O-05 | Definition des Betrachtungszeitraums | 3.5 |
-| O-06 | Rückschreiben der Entscheidungen ins Journal | 3.5 |
-| O-07 | Änderbarkeit und Historie nach Abschluss | 3.5, 4 |
-| O-08 | Rollen und Rechte | 6 |
+| O-01 | Kann die vorbelegte Teilnehmerliste manuell ergänzt oder gekürzt werden (z. B. Hospitanten, nicht im Dienst befindliche Erfasser)? | 3.2 |
+| O-02 | Wie wird „die Station“ bei fachübergreifend geführten Fällen bestimmt – über den Arbeitsplatzkontext oder über die Fallzuordnung? | 3.4 |
